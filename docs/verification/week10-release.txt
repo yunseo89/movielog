@@ -1,0 +1,16 @@
+Flutter 3.47.9 / Android SDK 36 / JDK 21 / Linux x64
+flutter analyze: No issues found
+flutter test: 59 tests passed
+flutter build apk --release: successful (57.4 MB)
+
+APK certificate SHA-256 matches validation keystore: c9758663322a20ce49f7f9e836caceed808fd0e1f1992ecec2e794c864c6cdbf
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+MovieLog 1.0.0 (1), INTERNET, io.github.yunseo89.movielog confirmed
+MainActivity class, .env asset and both logos present
+
+Validation APK uses a temporary upload key and an empty TMDB token.
+Android installation and release smoke test: unverified (no connected Android device or real TMDB token).

@@ -67,3 +67,9 @@
 | 12. 보호 화면 차단 | 미검증 | 로그아웃 후 뒤로가기로 마이페이지 재진입이 차단됨 |
 
 아이콘 원본은 기존 MovieLog 로고다. 다시 생성할 때는 `dart run flutter_launcher_icons`와 `dart run flutter_native_splash:create`를 실행한다. 앱 정보 화면에 사용한 TMDB 로고의 원본은 [TMDB Logos & Attribution](https://www.themoviedb.org/about/logos-attribution)에서 확인할 수 있다.
+
+## 클라우드 검증 결과
+
+2026-12-01에 Flutter 3.47.9, Android SDK 36, JDK 21에서 정적 분석, 테스트 59개, 릴리스 APK 빌드가 통과했다. apksigner 검증 결과의 인증서 SHA-256이 검증용 upload keystore와 일치했고, APK의 MainActivity 클래스와 인터넷 권한, 이름·버전·ID, 로고 asset을 확인했다. [검증 기록](verification/week10-release.txt)
+
+검증 APK는 클라우드에서 만든 임시 upload 키로 서명했고 TMDB 토큰은 비어 있다. 기기 설치와 실제 로그인·TMDB 조회·즐겨찾기 흐름은 미검증이다. 제출 시에는 위 순서로 로컬 토큰과 본인이 관리하는 upload 키를 사용해 다시 빌드하고, 기기에서 실행한 결과와 영상을 기록한다.
