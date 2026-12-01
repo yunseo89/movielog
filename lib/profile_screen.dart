@@ -17,6 +17,11 @@ class ProfileScreen extends StatelessWidget {
         centerTitle: true,
         actions: [
           IconButton(
+            tooltip: '앱 정보',
+            onPressed: () => context.push('/my/about'),
+            icon: const Icon(Icons.info_outline),
+          ),
+          IconButton(
             tooltip: '로그아웃',
             onPressed: auth.storageCleanupInProgress ? null : auth.logout,
             icon: const Icon(Icons.logout),
