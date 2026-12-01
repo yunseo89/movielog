@@ -1,3 +1,4 @@
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:movielog/screens/tmdb_movie_detail_screen.dart';
 import 'package:movielog/data/services/favorite_api_service.dart';
 import 'package:movielog/view_models/favorite_detail_view_model.dart';
@@ -915,6 +916,24 @@ void main() {
     router.go('/my');
     await tester.pumpAndSettle();
     expect(find.text('테스트회원'), findsOneWidget);
+    PackageInfo.setMockInitialValues(
+      appName: 'MovieLog',
+      packageName: 'io.github.yunseo89.movielog',
+      version: '2.3.4',
+      buildNumber: '56',
+      buildSignature: '',
+    );
+    await tester.tap(find.byTooltip('앱 정보'));
+    await tester.pumpAndSettle();
+    expect(find.text('앱 정보'), findsOneWidget);
+    expect(find.text('버전 2.3.4 (56)'), findsOneWidget);
+    expect(
+      find.textContaining('not endorsed or certified by TMDB'),
+      findsOneWidget,
+    );
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(router.routeInformationProvider.value.uri.path, '/my');
     router.push('/my/profile/edit');
     await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsNothing);

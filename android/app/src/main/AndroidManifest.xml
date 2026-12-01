@@ -3,7 +3,7 @@
     <application
         android:allowBackup="false"
         android:fullBackupContent="false"
-        android:label="movielog"
+        android:label="MovieLog"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

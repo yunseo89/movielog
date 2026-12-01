@@ -3,6 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/main_shell.dart';
+import '../data/services/app_info_service.dart';
+import '../screens/about_screen.dart';
+import '../view_models/about_view_model.dart';
 import '../data/models/tmdb_movie_dto.dart';
 import '../data/services/member_api_service.dart';
 import '../data/services/tmdb_movie_service.dart';
@@ -88,6 +91,14 @@ GoRouter createAppRouter(AuthViewModel auth) {
             path: '/my',
             builder: (_, _) => const ProfileScreen(),
             routes: [
+              GoRoute(
+                path: 'about',
+                parentNavigatorKey: rootKey,
+                builder: (_, _) => ChangeNotifierProvider(
+                  create: (_) => AboutViewModel(AppInfoService())..load(),
+                  child: const AboutScreen(),
+                ),
+              ),
               GoRoute(
                 path: 'favorites',
                 parentNavigatorKey: rootKey,
